@@ -55,3 +55,27 @@ pub fn get_models() -> Vec<ModelPricing> {
 pub fn find_model(name: &str) -> Option<ModelPricing> {
     get_models().into_iter().find(|model: &ModelPricing| model.name == name)
 }
+
+#[cfg(test)]
+
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_find_exisiting_model() {
+        let result = find_model("gpt-4");
+
+        assert!(result.is_some()); // check if model exist or not
+        let model = result.unwrap();
+        assert_eq!(model.name, "gpt-4"); // check if model name is right or not
+        assert_eq!(model.input_price, 30.0); // check if model price is correct or not
+        assert_eq!(model.context_window, 8192);
+    }
+
+    #[test]
+    fn test_find_non_exisiting_model() {
+        let result = find_model("fake-model");
+
+        assert!(result.is_none()); //should not find fake model that way it will be successful
+    }
+}
